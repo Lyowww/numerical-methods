@@ -1,0 +1,632 @@
+{
+  "meta": {
+    "title": "Numerical Methods",
+    "description": "Numerical analysis of nonlinear equations, linear systems, and eigenvalue problems via iterative and direct methods",
+    "author": "Prepared by Lyova Hovhannisyan, IKM TA 3rd Year Student"
+  },
+  "nav": {
+    "home": "Home",
+    "theory": "Theory",
+    "toggleTheme": "Toggle theme",
+    "toggleLanguage": "Toggle language"
+  },
+  "home": {
+    "badge": "Numerical Analysis",
+    "title": "Numerical Methods",
+    "subtitle": "Nonlinear Equations, Linear Systems and Eigenvalue Problems",
+    "searchPlaceholder": "Search by method...",
+    "noResults": "No results found for the query.",
+    "theoryLink": "Theory",
+    "solverLink": "Solver"
+  },
+  "categories": {
+    "nonlinear": "Nonlinear equations",
+    "linear-systems": "Linear systems",
+    "eigenvalues": "Eigenvalues"
+  },
+  "theory": {
+    "badge": "Theory",
+    "definition": "Definition",
+    "idea": "Mathematical Idea",
+    "algorithm": "Algorithm",
+    "formulas": "Main Formulas",
+    "convergence": "Convergence Conditions",
+    "pros": "Advantages",
+    "cons": "Disadvantages",
+    "openSolver": "Open solver"
+  },
+  "solver": {
+    "badge": "Solver",
+    "viewTheory": "View theory",
+    "inputTitle": "Input Parameters",
+    "solve": "Solve",
+    "solving": "Computing...",
+    "fillExample": "Fill with example",
+    "clear": "Clear",
+    "copy": "Copy solution",
+    "print": "Print / Export",
+    "finalAnswer": "Computed Result",
+    "convergenceNotes": "Convergence Analysis",
+    "summary": "Conclusion",
+    "iterationTable": "Iteration Table",
+    "stepByStep": "Step-by-Step Computation",
+    "notFound": "Solver not found.",
+    "labels": {
+      "epsilon": "ε (tolerance)",
+      "maxIterations": "Maximum iterations",
+      "matrixB": "Matrix B",
+      "matrixA": "Matrix A",
+      "vectorC": "Vector C",
+      "vectorB": "Vector b",
+      "vectorX0": "Initial vector X₀",
+      "tau": "Parameter τ",
+      "f": "f(x)",
+      "g": "g(x) — form x = g(x)",
+      "fp": "f'(x) (optional; computed if left empty)",
+      "a": "a",
+      "b": "b",
+      "x0": "x₀",
+      "x1": "x₁",
+      "q": "q (optional)",
+      "matrixHint": "Each row is a row of the matrix"
+    }
+  },
+  "topics": {
+    "nonlinear-equation": {
+      "title": "Nonlinear Equation",
+      "shortTitle": "Nonlinear equation",
+      "description": "Formulation of nonlinear root-finding problems and criteria for selecting appropriate numerical methods",
+      "keywords": ["nonlinear", "root", "equation", "f(x)=0"]
+    },
+    "bisection": {
+      "title": "Bisection method",
+      "shortTitle": "Bisection",
+      "description": "Interval halving for root approximation under the sign-change condition f(a)·f(b) < 0",
+      "keywords": ["interval", "halve", "bisection", "root"]
+    },
+    "simple-iteration": {
+      "title": "Simple iteration method",
+      "shortTitle": "Simple iteration",
+      "description": "Fixed-point reformulation x = g(x) and the associated iterative scheme",
+      "keywords": ["iteration", "g(x)", "convergence"]
+    },
+    "newton-local": {
+      "title": "Newton Method — Local Convergence",
+      "shortTitle": "Newton — local",
+      "description": "Newton–Raphson iteration, algorithm structure, and local convergence analysis",
+      "keywords": ["newton", "local", "derivative", "neighborhood"]
+    },
+    "newton-global": {
+      "title": "Newton Method — Global Convergence",
+      "shortTitle": "Newton — global",
+      "description": "Sufficient conditions for global and monotone convergence of Newton's method on a bounded interval",
+      "keywords": ["newton", "global", "monotone", "f·f''"]
+    },
+    "secant": {
+      "title": "Secant method",
+      "shortTitle": "Secant",
+      "description": "Secant-line root iteration as a derivative-free variant of Newton's method",
+      "keywords": ["secant", "derivative-free", "iteration"]
+    },
+    "simple-iteration-system": {
+      "title": "Simple Iteration Method for Linear Systems",
+      "shortTitle": "Iteration for systems",
+      "description": "Stationary iterative scheme of the form X^(k+1) = BX^(k) + C for linear systems",
+      "keywords": ["system", "iteration", "B", "C"]
+    },
+    "jacobi": {
+      "title": "Jacobi Method",
+      "shortTitle": "Jacobi",
+      "description": "Matrix splitting with simultaneous update of all components via diagonal isolation",
+      "keywords": ["jacobi", "diagonal", "system"]
+    },
+    "gauss-seidel": {
+      "title": "Gauss–Seidel Method",
+      "shortTitle": "Gauss–Seidel",
+      "description": "Sequential iterative scheme with immediate incorporation of newly computed components",
+      "keywords": ["gauss", "seidel", "system"]
+    },
+    "richardson": {
+      "title": "Richardson Method",
+      "shortTitle": "Richardson",
+      "description": "Residual-directed stationary iteration with step parameter τ for linear systems",
+      "keywords": ["richardson", "τ", "residual"]
+    },
+    "lu-crout": {
+      "title": "LU method, Crout algorithm",
+      "shortTitle": "LU / Crout",
+      "description": "Direct solution via A = LU factorization and forward/back substitution on triangular systems",
+      "keywords": ["lu", "crout", "factorization"]
+    },
+    "power-method": {
+      "title": "Power Method",
+      "shortTitle": "Power method",
+      "description": "Power iteration for the dominant eigenvalue and corresponding eigenvector of a matrix",
+      "keywords": ["power", "eigenvalue", "largest"]
+    },
+    "inverse-power": {
+      "title": "Inverse Power Method",
+      "shortTitle": "Inverse power",
+      "description": "Inverse iteration for the eigenvalue of smallest modulus via the power method on A⁻¹",
+      "keywords": ["inverse", "smallest", "eigenvalue"]
+    },
+    "jacobi-rotation": {
+      "title": "Jacobi Rotation Method",
+      "shortTitle": "Rotation method",
+      "description": "Jacobi eigenvalue algorithm for complete spectral decomposition of symmetric matrices",
+      "keywords": ["rotation", "jacobi", "symmetric", "eigenvalue"]
+    }
+  },
+  "theoryContent": {
+    "nonlinear-equation": {
+      "definition": "A nonlinear equation is defined by f(x) = 0, where f is a nonlinear real-valued function. A root r satisfies f(r) = 0. In numerical analysis, one seeks an approximation r̃ such that |f(r̃)| < ε or |r̃ − r| < ε for a prescribed tolerance ε. Nonlinear equations arise in mathematical models where the unknown appears in transcendental, polynomial, or composite form — e.g., x − cos x = 0, e^x − 3x = 0, x³ − 2x − 5 = 0. Existence and uniqueness of a root are not guaranteed a priori; method selection depends on continuity, monotonicity, differentiability of f, and the quality of the initial approximation.",
+      "idea": "The numerical solution of f(x) = 0 proceeds in three stages: problem reformulation, method selection, and convergence verification. Reformulation yields either a fixed-point form x = g(x) (simple iteration) or an interval [a, b] with f(a)·f(b) < 0 (bisection, by the Intermediate Value Theorem). Method selection balances convergence rate, stability, and required derivative information. A stopping criterion is specified: |x_{n+1} − x_n| < ε, |f(x_n)| < ε, or both. By convergence theory: bisection converges linearly under the Bolzano condition; Newton's method is locally quadratically convergent when f'(r) ≠ 0; simple iteration converges when |g'(r)| < 1.",
+      "algorithm": [
+        "Write the equation in the form f(x) = 0 and define the domain of f.",
+        "Determine existence of a root via f(a)·f(b) < 0, a graph, or monotonicity.",
+        "Choose a numerical method considering properties of f and required data.",
+        "Choose an initial approximation x₀ or initial interval [a, b].",
+        "Apply the method formula, computing x_{n+1} at each step.",
+        "After each iteration check the stopping condition |x_{n+1} − x_n| < ε or |f(x_n)| < ε.",
+        "If convergence fails, change the method, x₀, or the reformulation g(x)."
+      ],
+      "convergence": "Convergence properties are method-dependent. For bisection, if f ∈ C[a,b] and f(a)·f(b) < 0, the method converges with linear rate q = 1/2 and error estimate |r − x_n| ≤ (b−a)/2^{n+1}. Simple iteration converges locally when g(r) = r, g, g' ∈ C near r, and |g'(r)| < 1, with |x_{n+1} − r| ≤ |g'(r)|^n|x_0 − r|. Newton's method satisfies quadratic convergence |x_{n+1} − r| ≤ C|x_n − r|² when f(r) = 0 and f'(r) ≠ 0; global convergence on [a,b] requires additional sufficient conditions on f and f''. The secant method achieves superlinear order φ ≈ 1.618. Residual |f(x_n)| and iterate difference |x_{n+1} − x_n| serve as practical error indicators.",
+      "formulas": [
+        "f(x) = 0",
+        "f(r) = 0, \\quad r \\text{ — root}",
+        "|x_{n+1} - x_n| < \\varepsilon",
+        "|f(x_n)| < \\varepsilon",
+        "f(a) \\cdot f(b) < 0 \\Rightarrow \\exists\\, r \\in (a,b):\\, f(r) = 0"
+      ],
+      "pros": [
+        "Numerical methods apply to problems with no analytic solution.",
+        "Wide choice of methods from fast to stable.",
+        "Result accuracy can be checked by evaluating f(x_n).",
+        "The bisection method guarantees convergence."
+      ],
+      "cons": [
+        "Wrong method choice may lead to non-convergence.",
+        "The initial approximation can strongly affect the result.",
+        "Some methods require the derivative or second derivative.",
+        "Only one root is found when multiple roots exist."
+      ]
+    },
+    "bisection": {
+      "definition": "The bisection method solves f(x) = 0 by successive interval halving. By the Bolzano (Intermediate Value) Theorem, if f ∈ C[a,b] and f(a)·f(b) < 0, then ∃ r ∈ (a,b) with f(r) = 0. At each step the midpoint c = (a+b)/2 is computed and the subinterval preserving the sign change is retained. The method requires only function evaluations — no derivative information — and is therefore applicable when f is given implicitly or is costly to differentiate. Given endpoints a, b, the sufficient condition f(a)·f(b) < 0 must be verified before iteration. The algorithm produces a bracketing sequence with monotonically decreasing interval length.",
+      "idea": "Under f(a)·f(b) < 0, the root r lies in (a,b). At midpoint c = (a+b)/2: if f(c) = 0 the root is found; if f(a)·f(c) < 0 then r ∈ [a,c] and b ← c; otherwise r ∈ [c,b] and a ← c. The interval length is halved at each iteration, yielding a monotonically convergent bracketing sequence. The method is globally convergent on [a,b] under the Bolzano condition and cannot diverge. Convergence is linear with rate q = 1/2; after n iterations the error satisfies |r − x_n| ≤ (b−a)/2^{n+1}. The algorithm does not exploit local derivative information and therefore cannot achieve superlinear convergence.",
+      "algorithm": [
+        "Verify that f(a)·f(b) < 0 and f is continuous on [a,b].",
+        "Compute c = (a + b) / 2.",
+        "If f(c) = 0 or (b − a) / 2 < ε, stop with r ≈ c.",
+        "If f(a)·f(c) < 0, set b = c; otherwise set a = c.",
+        "Repeat until |b − a| < ε or |f(c)| < ε.",
+        "Final answer: r ≈ (a + b) / 2."
+      ],
+      "convergence": "Theorem: if f ∈ C[a,b] and f(a)·f(b) < 0, the bisection method converges to a root r ∈ (a,b). After n iterations, r lies in an interval of length (b−a)/2^n, giving the a priori error bound |r − x_n| ≤ (b−a)/2^{n+1}. The convergence order is linear with rate q = 1/2. Sufficient conditions: continuity on [a,b] and strict sign change at endpoints. Example: initial interval length 1 yields error ≈ 1/2^{11} ≈ 5×10^{−4} after 10 steps and ≈ 10^{−6} after 20 steps. Compared to Newton's method, bisection trades convergence rate for unconditional stability.",
+      "formulas": [
+        "c_n = \\frac{a_n + b_n}{2}",
+        "f(a) \\cdot f(b) < 0",
+        "|r - x_n| \\leq \\frac{b - a}{2^{n+1}}",
+        "a_{n+1} = \\begin{cases} a_n, & f(a_n) \\cdot f(c_n) < 0 \\\\ c_n, & \\text{otherwise} \\end{cases}"
+      ],
+      "pros": [
+        "Always converges if f(a)·f(b) < 0.",
+        "Does not require the derivative or derivatives of f.",
+        "Very stable — does not diverge due to a poor x₀.",
+        "Applicable to any continuous f."
+      ],
+      "cons": [
+        "Slow convergence (linear order).",
+        "Requires an initial interval with f(a)·f(b) < 0.",
+        "Finds only one root.",
+        "Does not use local information about f."
+      ]
+    },
+    "simple-iteration": {
+      "definition": "The simple iteration method reformulates f(x) = 0 as the fixed-point equation x = g(x) and defines the iterative scheme x_{n+1} = g(x_n) from initial value x₀. A limit point r satisfying r = g(r) is a fixed point of g and, under equivalence of reformulation, a root of f. Different decompositions g(x) yield different convergence behavior; e.g., from x² − 2 = 0 one obtains g(x) = 2/x or g(x) = (x + 2/x)/2 (Heron's formula). Convergence is guaranteed only when the contraction condition |g'(r)| < 1 holds in a neighborhood of r.",
+      "idea": "The root r is characterized as a fixed point: r = g(r). The iteration x_{n+1} = g(x_n) defines a discrete dynamical system whose fixed points are intersections of y = g(x) and y = x. By the Contraction Mapping Theorem, if |g'(r)| < 1 and g, g' are continuous near r, the sequence converges to r. If |g'(r)| ≥ 1, iterates diverge from r. Reformulation f(x) = 0 → x = g(x) must satisfy both equivalence and contractivity; the derivative g'(x) should be evaluated near the anticipated root to verify |g'(r)| < 1.",
+      "algorithm": [
+        "Rewrite f(x) = 0 in the form x = g(x).",
+        "Verify that g(r) = r is equivalent to f(r) = 0.",
+        "Compute g'(x) and check |g'(r)| < 1 (if r is known or approximated).",
+        "Choose initial approximation x₀.",
+        "Compute x_{n+1} = g(x_n) at each step.",
+        "Check stopping condition |x_{n+1} − x_n| < ε or |f(x_n)| < ε.",
+        "If the sequence does not converge, change the form of g(x) or x₀."
+      ],
+      "convergence": "Theorem (local convergence): if g(r) = r, g, g' ∈ C near r, and |g'(r)| < 1, then the iteration x_{n+1} = g(x_n) converges to r for x₀ sufficiently close to r, with linear rate |g'(r)| and error estimate |x_{n+1} − r| ≤ |g'(r)|^n|x_0 − r|. Sufficient condition on an interval: |g'(x)| ≤ q < 1 for all x in a trapping interval. If |g'(r)| ≥ 1, convergence is not assured. The relaxation form g(x) = x − λf(x) converges for 0 < λ < 2/|f'(r)|.",
+      "formulas": [
+        "x_{n+1} = g(x_n)",
+        "r = g(r)",
+        "|g'(r)| < 1",
+        "|x_{n+1} - r| \\leq |g'(r)|^n |x_0 - r|",
+        "g(x) = x - \\lambda f(x), \\quad 0 < \\lambda < \\frac{2}{|f'(r)|}"
+      ],
+      "pros": [
+        "Very simple algorithm — only g(x) evaluation.",
+        "Does not require the derivative (if g(x) is chosen well).",
+        "Applicable to systems (X = BX + C).",
+        "Stable if |g'(r)| < 1."
+      ],
+      "cons": [
+        "Convergence depends on the choice of g(x).",
+        "Does not converge if |g'(r)| ≥ 1.",
+        "Convergence can be slow (|g'(r)| near 1).",
+        "Finds one root depending on x₀."
+      ]
+    },
+    "newton-local": {
+      "definition": "Newton's method (Newton–Raphson iteration) solves f(x) = 0 by linearizing f at x_n via the first-order Taylor expansion f(x) ≈ f(x_n) + f'(x_n)(x − x_n), setting the linear approximation to zero, and obtaining x_{n+1} = x_n − f(x_n)/f'(x_n). Local convergence means that for x₀ in a sufficiently small neighborhood of root r with f'(r) ≠ 0, the sequence {x_n} converges to r at quadratic rate. The algorithm requires evaluation of f'(x), either analytically or by finite-difference approximation.",
+      "idea": "Geometrically, x_{n+1} is the x-intercept of the tangent line to the graph of f at (x_n, f(x_n)). Since the tangent approximates f locally, convergence is rapid near r. Sufficient conditions for local convergence: f(r) = 0, f'(r) ≠ 0, f, f' ∈ C near r, and x₀ sufficiently close to r. If f'(r) = 0 (multiple root), convergence degrades to linear order. The method may diverge or converge to a spurious root when x₀ lies outside the basin of attraction.",
+      "algorithm": [
+        "Define f(x) and compute f'(x) (analytically or numerically).",
+        "Choose initial approximation x₀.",
+        "Compute f(x_n) and f'(x_n).",
+        "If f'(x_n) = 0, the method stops — choose another x₀.",
+        "Compute x_{n+1} = x_n − f(x_n)/f'(x_n).",
+        "Check |x_{n+1} − x_n| < ε or |f(x_n)| < ε.",
+        "Repeat until stopping condition or maximum iterations."
+      ],
+      "convergence": "Theorem (local quadratic convergence): if f(r) = 0, f'(r) ≠ 0, and f, f', f'' ∈ C near r, then ∃ δ > 0 such that for |x_0 − r| < δ the Newton iteration converges quadratically: |x_{n+1} − r| ≤ C|x_n − r|². Sufficient condition: f'(r) ≠ 0 (simple root). At a multiple root (f'(r) = 0), convergence is linear. Error estimate: |x_{n+1} − r| ≈ (|f''(r)|/(2|f'(r)|))|x_n − r|². Divergence occurs when x₀ lies outside the convergence basin or when f'(x_n) = 0.",
+      "formulas": [
+        "x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}",
+        "f(x_n) + f'(x_n)(x_{n+1} - x_n) = 0",
+        "|x_{n+1} - r| \\leq C |x_n - r|^2",
+        "f'(r) \\neq 0"
+      ],
+      "pros": [
+        "Quadratic (local) convergence — very fast.",
+        "High accuracy in few iterations.",
+        "Widely used in practice.",
+        "Can be extended to systems (Newton–Raphson)."
+      ],
+      "cons": [
+        "Requires computing f'(x).",
+        "Depends on x₀ — poor x₀ may cause divergence.",
+        "Stops if f'(x_n) = 0.",
+        "Global convergence is not guaranteed."
+      ]
+    },
+    "newton-global": {
+      "definition": "Global convergence of Newton's method on [a,b] means that the iteration x_{n+1} = x_n − f(x_n)/f'(x_n) converges to the unique root r ∈ (a,b) from any initial point x₀ ∈ [a,b] (or from a prescribed class of starting values). This is a stronger requirement than local convergence. A standard set of sufficient conditions: f(a)·f(b) < 0, f, f', f'' ∈ C[a,b], f'(x) ≠ 0 on [a,b], and f(x)·f''(x) > 0 on [a,b]. The convexity condition f·f'' > 0 ensures that tangent lines remain within the interval and iterates approach r monotonically.",
+      "idea": "Global convergence establishes that Newton's method is reliable on [a,b] without requiring x₀ to lie in a small neighborhood of r. The condition f·f'' > 0 implies f is strictly convex or concave on [a,b], so tangent intersections do not overshoot the root. Under these hypotheses, {x_n} is monotone and remains in [a,b]. Local convergence requires proximity of x₀ to r; global convergence removes this restriction via interval-wide sufficient conditions on f and its derivatives.",
+      "algorithm": [
+        "Verify f(a)·f(b) < 0 — root exists on [a,b].",
+        "Verify continuity of f, f', f'' on [a,b].",
+        "Verify f'(x) ≠ 0 on [a,b].",
+        "Verify f(x)·f''(x) > 0 on [a,b] (monotone convergence).",
+        "Choose x₀ ∈ [a,b] (any point).",
+        "Apply x_{n+1} = x_n − f(x_n)/f'(x_n) until |x_{n+1}−x_n| < ε.",
+        "Confirm that x_n remains in [a,b]."
+      ],
+      "convergence": "Theorem (global monotone convergence): if f(a)·f(b) < 0, f, f', f'' ∈ C[a,b], f'(x) ≠ 0 and f(x)·f''(x) > 0 for all x ∈ [a,b], then the Newton iteration from any x₀ ∈ [a,b] converges monotonically to the unique root r. Near r, the convergence order is quadratic: |x_{n+1} − r| ≤ C|x_n − r|². The condition f·f'' > 0 is sufficient to prevent iterates from leaving [a,b]. Verification of these hypotheses may require explicit analysis of f and f'' on the interval.",
+      "formulas": [
+        "x_{n+1} = x_n - \\frac{f(x_n)}{f'(x_n)}",
+        "f(a) \\cdot f(b) < 0",
+        "f(x) \\cdot f''(x) > 0, \\quad x \\in [a,b]",
+        "f'(x) \\neq 0, \\quad x \\in [a,b]"
+      ],
+      "pros": [
+        "Convergence independent of x₀ on [a,b].",
+        "Monotone sequence — predictable.",
+        "Quadratic speed near r.",
+        "Strong theoretical guarantees."
+      ],
+      "cons": [
+        "Conditions (f·f''>0) are often hard to verify.",
+        "Requires computing f''.",
+        "Only for one root on [a,b].",
+        "Condition fails if f'(x)=0."
+      ]
+    },
+    "secant": {
+      "definition": "The secant method solves f(x) = 0 by replacing the derivative in Newton's iteration with a finite-difference quotient. Given iterates x_{n−1} and x_n, the update is x_{n+1} = x_n − f(x_n)·(x_n − x_{n−1})/(f(x_n) − f(x_{n−1})). This approximates f'(x_n) ≈ (f(x_n) − f(x_{n−1}))/(x_n − x_{n−1}), yielding a derivative-free root-finding algorithm that requires only evaluations of f at two consecutive points.",
+      "idea": "The secant line through (x_{n−1}, f(x_{n−1})) and (x_n, f(x_n)) approximates the tangent to f near the root. Its x-intercept defines x_{n+1}. As {x_n} → r, the secant slope converges to f'(r), and the method behaves asymptotically like Newton's iteration. Two initial values x₀, x₁ are required with f(x₀) ≠ f(x₁). Convergence order is superlinear (φ ≈ 1.618), strictly between linear and quadratic.",
+      "algorithm": [
+        "Choose two initial approximations x₀ and x₁.",
+        "Compute f(x₀) and f(x₁); verify f(x₀) ≠ f(x₁).",
+        "Compute x_{n+1} = x_n − f(x_n)(x_n − x_{n-1})/(f(x_n) − f(x_{n-1})).",
+        "Check |x_{n+1} − x_n| < ε or |f(x_n)| < ε.",
+        "Update x_{n−1} ← x_n, x_n ← x_{n+1}.",
+        "Repeat until stopping condition."
+      ],
+      "convergence": "Theorem (local superlinear convergence): if f(r) = 0, f'(r) ≠ 0, f' ∈ C near r, and x₀, x₁ are sufficiently close to r, the secant method converges with order φ = (1+√5)/2 ≈ 1.618 and error estimate |x_{n+1} − r| ≤ C|x_n − r|^φ. Sufficient condition: f'(r) ≠ 0 and distinct function values f(x₀) ≠ f(x₁). If f(x_n) = f(x_{n−1}), the denominator vanishes and the algorithm terminates. Global convergence is not guaranteed without additional hypotheses on f and the initial pair.",
+      "formulas": [
+        "x_{n+1} = x_n - f(x_n) \\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}",
+        "f'(x_n) \\approx \\frac{f(x_n) - f(x_{n-1})}{x_n - x_{n-1}}",
+        "|x_{n+1} - r| \\leq C |x_n - r|^{\\varphi}, \\quad \\varphi \\approx 1.618"
+      ],
+      "pros": [
+        "Does not require a formula for f'(x).",
+        "Fast convergence (superlinear order).",
+        "Simple implementation — only f values.",
+        "Good alternative when the derivative is unavailable."
+      ],
+      "cons": [
+        "Requires two initial approximations.",
+        "Stops if f(x_n)=f(x_{n-1}).",
+        "Slower than Newton (1.618 vs 2).",
+        "Global convergence is not guaranteed."
+      ]
+    },
+    "simple-iteration-system": {
+      "definition": "The simple iteration method for the linear system AX = B reformulates it as the fixed-point scheme X^(k+1) = BX^(k) + C, where B and C are derived from a matrix splitting of A. With splitting A = E − B (E the identity), one obtains X = BX + C where C = B for the standard form. Alternatively, A = D − L − U (D diagonal, L strictly lower, U strictly upper) yields splittings that define Jacobi and Gauss–Seidel as particular cases. Each iteration computes X^(k+1) from X^(k) without explicit inversion of A.",
+      "idea": "The solution X* satisfies the fixed-point equation X* = BX* + C. By the spectral convergence theorem, the iteration converges to X* if and only if the spectral radius ρ(B) < 1. The splitting determines B: Jacobi uses B = D⁻¹(L+U); Gauss–Seidel uses B = (D−L)⁻¹U. Simple iteration provides the general stationary framework encompassing both methods. For strictly diagonally dominant A, ρ(B) < 1 is guaranteed, ensuring convergence.",
+      "algorithm": [
+        "Rewrite AX = B in the form X^(k+1) = BX^(k) + C.",
+        "Verify ρ(B) < 1 (spectral radius) for convergence.",
+        "Choose initial approximation X^(0).",
+        "Compute X^(k+1) = BX^(k) + C at each step.",
+        "Compute ||X^(k+1) − X^(k)|| or residual norm ||B − AX^(k)||.",
+        "Repeat until ||X^(k+1) − X^(k)|| < ε.",
+        "Final answer: X ≈ X^(k+1)."
+      ],
+      "convergence": "Theorem: the stationary iteration X^(k+1) = BX^(k) + C converges to the unique solution X* for every X^(0) if and only if ρ(B) < 1. Sufficient conditions: strict diagonal dominance |a_ii| > Σ_{j≠i}|a_ij|, or A symmetric positive definite with an appropriate splitting. Error estimate: ||X^(k) − X*|| ≤ ρ(B)^k||X^(0) − X*||. Convergence rate is determined by q = ρ(B); smaller ρ(B) implies faster convergence. The matrices B and C arise from A = D − L − U under different splittings.",
+      "formulas": [
+        "X^{(k+1)} = B X^{(k)} + C",
+        "A X = B, \\quad X = B X + C",
+        "\\rho(B) < 1",
+        "|a_{ii}| > \\sum_{j \\neq i} |a_{ij}| \\quad \\text{(strict diagonal dominance)}",
+        "\\|X^{(k)} - X^*\\| \\leq \\rho(B)^k \\|X^{(0)} - X^*\\|"
+      ],
+      "pros": [
+        "Simple algorithm — matrix multiplication.",
+        "Does not require inverting A.",
+        "Memory-efficient.",
+        "Jacobi and Gauss–Seidel are special cases."
+      ],
+      "cons": [
+        "Convergence depends on choice of B.",
+        "Does not converge if ρ(B) ≥ 1.",
+        "Slow for large systems.",
+        "Diagonal dominance is not always satisfied."
+      ]
+    },
+    "jacobi": {
+      "definition": "Jacobi's method solves AX = B by isolating each diagonal component: x_i^(k+1) = (b_i − Σ_{j≠i} a_ij x_j^(k)) / a_ii. With splitting A = D − L − U, the matrix form is X^(k+1) = D⁻¹(B + (L+U)X^(k)), equivalently X^(k+1) = D⁻¹(b − (L+U)X^(k)). All components x_i^(k+1) are computed simultaneously from the previous iterate X^(k); newly computed values are not used within the same iteration step.",
+      "idea": "From the i-th equation a_ii x_i + Σ_{j≠i} a_ij x_j = b_i, solve for x_i using off-diagonal values from iteration k. This is stationary iteration with iteration matrix B = D⁻¹(L+U). The method admits parallel implementation since component updates are independent. Gauss–Seidel typically achieves faster convergence by incorporating updated components immediately. Jacobi converges under the same sufficient conditions as Gauss–Seidel when A is strictly diagonally dominant or symmetric positive definite.",
+      "algorithm": [
+        "Write AX = B in matrix-vector form.",
+        "Check diagonal dominance: |a_ii| > Σ_{j≠i}|a_ij|.",
+        "Choose initial approximation X^(0).",
+        "For each i = 1,...,n compute x_i^(k+1) = (b_i − Σ_{j≠i} a_ij x_j^(k)) / a_ii.",
+        "Check stopping condition ||X^(k+1) − X^(k)|| < ε.",
+        "Repeat until convergence or maximum iterations."
+      ],
+      "convergence": "Theorem: Jacobi's method converges if ρ(D⁻¹(L+U)) < 1. Sufficient conditions: A strictly diagonally dominant, or A symmetric positive definite. Error estimate: ||X^(k) − X*|| ≤ ρ(B)^k||X^(0) − X*|| where B = D⁻¹(L+U). For diagonally dominant A, both Jacobi and Gauss–Seidel converge; typically ρ((D−L)⁻¹U) ≤ ρ(D⁻¹(L+U)), so Gauss–Seidel converges at least as fast. The method requires a_ii ≠ 0 for all i.",
+      "formulas": [
+        "x_i^{(k+1)} = \\frac{1}{a_{ii}} \\left( b_i - \\sum_{j \\neq i} a_{ij} x_j^{(k)} \\right)",
+        "X^{(k+1)} = D^{-1}(B + (L+U)X^{(k)})",
+        "A = D - L - U",
+        "|a_{ii}| > \\sum_{j \\neq i} |a_{ij}|"
+      ],
+      "pros": [
+        "Simple implementation.",
+        "Suitable for parallelization (all i independent).",
+        "Does not require inverting A.",
+        "Converges for diagonally dominant matrices."
+      ],
+      "cons": [
+        "Slower than Gauss–Seidel.",
+        "Does not use newly computed values.",
+        "Not applicable if a_ii = 0.",
+        "Diagonal dominance is not always satisfied."
+      ]
+    },
+    "gauss-seidel": {
+      "definition": "The Gauss–Seidel method solves AX = B by sequential component update with immediate use of newly computed values: x_i^(k+1) = (b_i − Σ_{j<i} a_ij x_j^(k+1) − Σ_{j>i} a_ij x_j^(k)) / a_ii. In matrix form, X^(k+1) = (D−L)⁻¹(B + UX^(k)), where D is diagonal, L strictly lower triangular, and U strictly upper triangular. This sequential scheme typically reduces ρ(B) compared to Jacobi, yielding faster convergence under the same sufficient conditions.",
+      "idea": "Components are updated in order i = 1, …, n; for j < i the latest value x_j^(k+1) is used, for j > i the previous value x_j^(k) is retained. This incorporates fresher information at each step compared to Jacobi's simultaneous update. Theorem: ρ((D−L)⁻¹U) ≤ ρ(D⁻¹(L+U)), so Gauss–Seidel converges at least as fast as Jacobi when both converge. Sufficient conditions: strict diagonal dominance or A symmetric positive definite.",
+      "algorithm": [
+        "Write AX = B and check diagonal dominance.",
+        "Choose initial approximation X^(0).",
+        "For i = 1,...,n in order compute x_i^(k+1) = (b_i − Σ_{j<i}a_ij x_j^(k+1) − Σ_{j>i}a_ij x_j^(k)) / a_ii.",
+        "Use each x_i^(k+1) immediately in computations for j>i.",
+        "Check ||X^(k+1) − X^(k)|| < ε.",
+        "Repeat until convergence."
+      ],
+      "convergence": "Theorem: Gauss–Seidel converges if ρ((D−L)⁻¹U) < 1. Sufficient conditions: A strictly diagonally dominant, or A symmetric positive definite. If Jacobi converges, Gauss–Seidel also converges, and typically ρ((D−L)⁻¹U) ≤ ρ(D⁻¹(L+U)). Error estimate: ||X^(k) − X*|| ≤ ρ((D−L)⁻¹U)^k||X^(0) − X*||. Components must be computed sequentially: x_1^(k+1), then x_2^(k+1) using x_1^(k+1), and so on. Ordering of unknowns affects the iteration matrix and convergence rate.",
+      "formulas": [
+        "x_i^{(k+1)} = \\frac{1}{a_{ii}} \\left( b_i - \\sum_{j<i} a_{ij} x_j^{(k+1)} - \\sum_{j>i} a_{ij} x_j^{(k)} \\right)",
+        "X^{(k+1)} = (D - L)^{-1}(B + U X^{(k)})",
+        "A = D - L - U",
+        "\\rho((D-L)^{-1}U) \\leq \\rho(D^{-1}(L+U))"
+      ],
+      "pros": [
+        "Faster convergence than Jacobi.",
+        "Uses updated values.",
+        "Simple implementation.",
+        "Same convergence conditions as Jacobi."
+      ],
+      "cons": [
+        "Sequential computation (hard to parallelize).",
+        "Not applicable if a_ii = 0.",
+        "Diagonal dominance is not always satisfied.",
+        "Depends on ordering of unknowns."
+      ]
+    },
+    "richardson": {
+      "definition": "Richardson's method solves AX = B by residual correction: X^(k+1) = X^(k) + τ(b − AX^(k)), where τ > 0 is the step parameter and r^(k) = b − AX^(k) is the residual at step k. The residual measures the defect of X^(k) as an approximate solution. Parameter τ generalizes simple iteration and controls convergence rate. For symmetric positive definite A, the optimal step τ₀ = 2/(λ_min + λ_max) minimizes the spectral radius of the iteration matrix, with convergence factor q = (λ_max − λ_min)/(λ_max + λ_min).",
+      "idea": "The residual r^(k) = b − AX^(k) = A(X* − X^(k)) lies in the direction of the error. The correction X^(k+1) = X^(k) + τ·r^(k) moves along r^(k) toward X*. Sufficient condition for symmetric A: 0 < τ < 2/λ_max; optimal τ = 2/(λ_min + λ_max). If τ ≥ 2/λ_max, the iteration diverges. Richardson iteration serves as a fundamental stationary scheme and as a preconditioner in more advanced iterative frameworks.",
+      "algorithm": [
+        "Given AX = B and initial approximation X^(0).",
+        "Compute residual r^(k) = b − AX^(k).",
+        "Choose τ > 0 (for symmetric A, τ ≈ 2/(λ_min+λ_max)).",
+        "Compute X^(k+1) = X^(k) + τ·r^(k).",
+        "Compute ||r^(k)|| or ||X^(k+1) − X^(k)||.",
+        "Repeat until ||r^(k)|| < ε or ||X^(k+1)−X^(k)|| < ε."
+      ],
+      "convergence": "Theorem: for symmetric positive definite A, Richardson's method converges if and only if 0 < τ < 2/λ_max. Optimal τ₀ = 2/(λ_min + λ_max) yields convergence rate q = (λ_max − λ_min)/(λ_max + λ_min). Error estimate: ||X^(k) − X*|| ≤ ((1 − τλ_min)^k + (τλ_max − 1)^k)||X^(0) − X*|| under optimal τ. When λ_max ≈ λ_min, q ≈ 1 and convergence is slow; when λ_max ≫ λ_min, q ≪ 1 and convergence is rapid. For non-symmetric A, convergence conditions depend on the full spectrum and τ must be selected accordingly.",
+      "formulas": [
+        "X^{(k+1)} = X^{(k)} + \\tau (b - A X^{(k)})",
+        "r^{(k)} = b - A X^{(k)}",
+        "0 < \\tau < \\frac{2}{\\lambda_{\\max}}",
+        "\\tau_0 = \\frac{2}{\\lambda_{\\min} + \\lambda_{\\max}}",
+        "q = \\frac{\\lambda_{\\max} - \\lambda_{\\min}}{\\lambda_{\\max} + \\lambda_{\\min}}"
+      ],
+      "pros": [
+        "Simple formula — residual plus step parameter.",
+        "Optimal τ accelerates convergence.",
+        "Useful as preconditioner for other methods.",
+        "Clear convergence conditions for symmetric A."
+      ],
+      "cons": [
+        "Requires estimates of λ_min, λ_max (symmetric A).",
+        "Wrong τ causes divergence or slow convergence.",
+        "Conditions are complex for non-symmetric A.",
+        "One τ is not optimal for all eigenvalues."
+      ]
+    },
+    "lu-crout": {
+      "definition": "LU factorization (Crout algorithm) decomposes a square matrix as A = LU, where L is unit lower triangular (l_ii = 1) and U is upper triangular. The linear system AX = B is solved in two stages: forward substitution on LY = B, then back substitution on UX = Y. Crout's algorithm computes the entries of L and U systematically without Gaussian elimination pivoting. As a direct method, the system is solved in O(n³) factorization cost plus O(n²) per right-hand side.",
+      "idea": "Triangular systems are solved in O(n²) operations by forward and back substitution. Once A = LU is computed, multiple right-hand sides B are handled by solving only LY = B and UX = Y. Crout's algorithm fills L and U column by column (or row by row) using previously computed entries. Existence of the factorization is guaranteed when all leading principal minors of A are nonzero. Partial pivoting (PA = LU) is required when a pivot element vanishes.",
+      "algorithm": [
+        "Verify A is square and all leading principal minors are nonzero (or A is nonsingular).",
+        "Compute L and U by Crout's algorithm from A = LU.",
+        "Set ones on the diagonal of L; U is upper triangular.",
+        "Solve LY = B by forward substitution (y_1, y_2, ..., y_n).",
+        "Solve UX = Y by back substitution (x_n, x_{n-1}, ..., x_1).",
+        "Verify AX ≈ B to required accuracy."
+      ],
+      "convergence": "The LU method is direct — convergence analysis does not apply. The computed solution is exact in exact arithmetic; in floating-point arithmetic the error is bounded by κ(A)·ε_machine·||X||, where κ(A) is the condition number. Existence theorem: if all leading principal minors det(A_k) ≠ 0, the Crout factorization A = LU exists without pivoting. If a zero pivot occurs, row interchange via PA = LU is required.",
+      "formulas": [
+        "A = L U",
+        "L Y = B, \\quad U X = Y",
+        "l_{ii} = 1, \\quad u_{ij} = 0 \\ (i > j), \\quad l_{ij} = 0 \\ (i < j)",
+        "a_{ij} = \\sum_{k=1}^{\\min(i,j)} l_{ik} u_{kj}",
+        "y_i = b_i - \\sum_{j=1}^{i-1} l_{ij} y_j, \\quad x_i = \\frac{y_i - \\sum_{j=i+1}^{n} u_{ij} x_j}{u_{ii}}"
+      ],
+      "pros": [
+        "Direct solution — no iteration required.",
+        "Solve multiple B quickly for one A.",
+        "O(n³) factorization, O(n²) per B.",
+        "Crout algorithm is systematic and predictable."
+      ],
+      "cons": [
+        "Factorization fails if a zero minor exists.",
+        "Pivoting (PA=LU) is often required.",
+        "Memory needed to store L and U.",
+        "Must refactorize entirely when A changes."
+      ]
+    },
+    "power-method": {
+      "definition": "The power method (power iteration) approximates the eigenvalue of largest modulus λ₁ and a corresponding eigenvector v₁ of matrix A. The algorithm: Y^(k+1) = AX^(k), then X^(k+1) = Y^(k+1)/||Y^(k+1)||. Under the spectral gap condition |λ₁| > |λ₂| ≥ … ≥ |λ_n|, the sequence X^(k) converges (up to scaling) to v₁, and the Rayleigh quotient R(X^(k)) = (AX^(k))_i/X^(k)_i approximates λ₁. The method requires only matrix-vector multiplication.",
+      "idea": "Repeated multiplication by A amplifies the component along the dominant eigenvector: if X^(0) = α₁v₁ + … + αₙvₙ, then A^k X^(0) ≈ α₁λ₁^k v₁ when |λ₁| > |λ₂|. Normalization prevents overflow. Convergence requires |λ₁| > |λ₂| and α₁ ≠ 0 in the initial vector. Convergence rate is q = |λ₂/λ₁|; smaller q implies faster convergence. Only the dominant eigenpair is computed.",
+      "algorithm": [
+        "Choose initial vector X^(0) ≠ 0 (must have a component along v₁).",
+        "Compute Y^(k+1) = A·X^(k).",
+        "Normalize X^(k+1) = Y^(k+1) / ||Y^(k+1)|| (or divide by max component).",
+        "Compute Rayleigh quotient R = (A·X^(k))_i / X^(k)_i for any i with X^(k)_i ≠ 0.",
+        "Check ||X^(k+1) − X^(k)|| < ε or |R^(k+1) − R^(k)| < ε.",
+        "Repeat until convergence.",
+        "λ₁ ≈ R, v₁ ≈ X^(k)."
+      ],
+      "convergence": "Theorem: if |λ₁| > |λ₂| ≥ … ≥ |λ_n| and X^(0) = α₁v₁ + … + αₙvₙ with α₁ ≠ 0, the power method converges to v₁ with rate q = |λ₂/λ₁|. The Rayleigh quotient converges to λ₁. Sufficient condition: simple dominant eigenvalue (|λ₁| > |λ₂|). If λ₁ = λ₂, convergence may fail or stagnate. Error estimate: ||X^(k) − sign(α₁)v₁|| = O(|λ₂/λ₁|^k). Only the eigenvalue of largest modulus is obtained.",
+      "formulas": [
+        "Y^{(k+1)} = A X^{(k)}",
+        "X^{(k+1)} = \\frac{Y^{(k+1)}}{\\|Y^{(k+1)}\\|}",
+        "R(X^{(k)}) = \\frac{(A X^{(k)})_i}{X^{(k)}_i}",
+        "|\\lambda_1| > |\\lambda_2|",
+        "q = \\left|\\frac{\\lambda_2}{\\lambda_1}\\right|"
+      ],
+      "pros": [
+        "Simple — only A·X multiplication.",
+        "Does not require inverting or factoring A.",
+        "Applicable to large sparse matrices.",
+        "Rayleigh quotient gives λ₁ estimate."
+      ],
+      "cons": [
+        "Only the largest (modulus) eigenvalue.",
+        "Slow if |λ₂/λ₁| is near 1.",
+        "Problems with repeated eigenvalues.",
+        "X^(0) must have a component along v₁."
+      ]
+    },
+    "inverse-power": {
+      "definition": "The inverse power method computes the eigenvalue of smallest modulus λₙ by applying power iteration to A⁻¹. Since eigenvalues of A⁻¹ are 1/λᵢ, the dominant eigenvalue of A⁻¹ equals 1/|λₙ|, yielding λₙ ≈ 1/R from the Rayleigh quotient. Algorithm: solve A·Y^(k+1) = X^(k) (equivalently Y^(k+1) = A⁻¹X^(k)), then normalize X^(k+1) = Y^(k+1)/||Y^(k+1)||. In practice, A·Y = X is solved by LU factorization without forming A⁻¹ explicitly.",
+      "idea": "If |λₙ| < |λₙ₋₁| ≤ … ≤ |λ₁|, then |1/λₙ| > |1/λᵢ| for i < n, so power iteration on A⁻¹ converges to vₙ. Shifted inverse iteration (A − μE)⁻¹ targets the eigenvalue of A nearest to μ. The dominant eigenvalue of (A − μE)⁻¹ is 1/(λᵢ − μ) where λᵢ is closest to μ. Compared to the power method: power iteration yields λ₁; inverse iteration yields λₙ.",
+      "algorithm": [
+        "Choose initial vector X^(0) ≠ 0.",
+        "Solve A·Y^(k+1) = X^(k) (by LU or another method).",
+        "Normalize X^(k+1) = Y^(k+1) / ||Y^(k+1)||.",
+        "Compute Rayleigh quotient R = (X^(k))_i / Y^(k+1)_i (or corresponding formula).",
+        "λₙ ≈ 1/R, vₙ ≈ X^(k).",
+        "Check convergence criterion.",
+        "Repeat until ||X^(k+1) − X^(k)|| < ε."
+      ],
+      "convergence": "Theorem: if |λₙ| < |λₙ₋₁| and X^(0) has a nonzero component along vₙ, inverse power iteration converges to λₙ with rate q = |λₙ₋₁/λₙ|. With shift μ, the method converges to the eigenvalue λᵢ closest to μ at rate |λⱼ − μ|/|λᵢ − μ| where λⱼ is the next-nearest eigenvalue. Sufficient condition: A nonsingular and spectral gap |λₙ| < |λₙ₋₁|. Eigenvalues satisfy λᵢ(A⁻¹) = 1/λᵢ(A).",
+      "formulas": [
+        "A Y^{(k+1)} = X^{(k)}, \\quad Y^{(k+1)} = A^{-1} X^{(k)}",
+        "X^{(k+1)} = \\frac{Y^{(k+1)}}{\\|Y^{(k+1)}\\|}",
+        "\\lambda_i(A^{-1}) = \\frac{1}{\\lambda_i(A)}",
+        "\\lambda_n \\approx \\frac{1}{R}",
+        "(A - \\mu E)^{-1} \\text{ — with shift }"
+      ],
+      "pros": [
+        "Finds the smallest eigenvalue in modulus.",
+        "With shift, can find λ near any μ.",
+        "Does not require computing A⁻¹ — only solving A·Y=X.",
+        "Efficient with LU solution."
+      ],
+      "cons": [
+        "Requires invertibility of A (solve A·Y=X).",
+        "Only one eigenvalue (or one with shift).",
+        "Slow if |λₙ₋₁/λₙ| is near 1.",
+        "Must solve a system at each step."
+      ]
+    },
+    "jacobi-rotation": {
+      "definition": "The Jacobi rotation method (Jacobi eigenvalue algorithm) computes all eigenvalues and eigenvectors of a real symmetric matrix A by a sequence of orthogonal similarity transformations. At each step the largest off-diagonal entry |a_ij| is annihilated via a Givens/Jacobi rotation H: A^(k+1) = H^T A^(k) H. The rotation angle satisfies tan(2φ) = 2a_ij/(a_ii − a_jj). When all off-diagonal entries fall below tolerance ε, the diagonal entries approximate the eigenvalues λ₁, …, λ_n.",
+      "idea": "A real symmetric matrix is orthogonally diagonalizable: A = QΛQ^T. Jacobi's algorithm constructs Q as a product of plane rotations, zeroing one off-diagonal element per step while preserving symmetry. Eigenvalues of a symmetric matrix are real; upon convergence, diag(A^(final)) ≈ (λ₁, …, λ_n). Each rotation H(i,j,φ) affects only rows and columns i and j. Convergence is guaranteed for symmetric A, though the classical algorithm requires O(n³) work per rotation and is impractical for large n.",
+      "algorithm": [
+        "Verify A is symmetric (a_ij = a_ji).",
+        "Find the largest |a_ij| off-diagonal element (i ≠ j).",
+        "If |a_ij| < ε, stop — diagonal entries are eigenvalues.",
+        "Compute φ from tan(2φ) = 2a_ij/(a_ii − a_jj).",
+        "Build rotation matrix H and compute A^(k+1) = H^T A^(k) H.",
+        "Repeat until all off-diagonal elements < ε.",
+        "λᵢ ≈ a_ii (diagonal); eigenvectors from product of H matrices."
+      ],
+      "convergence": "Theorem: for symmetric A, the Jacobi rotation method converges — off-diagonal entries decrease monotonically and the diagonal converges to the eigenvalues. Convergence rate depends on the pivot strategy; classical Jacobi requires O(n) rotations per decimal digit of accuracy per eigenvalue. Sufficient condition: A = A^T (symmetry). The algorithm yields the complete spectrum, unlike power or inverse power iteration. For large n, the QR algorithm with shifts is preferred on computational grounds.",
+      "formulas": [
+        "\\tan(2\\varphi) = \\frac{2 a_{ij}}{a_{ii} - a_{jj}}",
+        "A^{(k+1)} = H^T A^{(k)} H",
+        "a_{ij}^{(k+1)} = 0",
+        "\\lambda_i \\approx a_{ii}^{(\\text{final})}",
+        "H = H(i, j, \\varphi)"
+      ],
+      "pros": [
+        "All eigenvalues in one algorithm.",
+        "Eigenvectors are also computed.",
+        "Stable for symmetric matrices.",
+        "Direct diagonalization — clear idea."
+      ],
+      "cons": [
+        "Only for symmetric matrices.",
+        "Slow for large n (O(n³) per rotation).",
+        "QR algorithm is faster for large matrices.",
+        "Requires many rotations."
+      ]
+    }
+  },
+  "errors": {
+    "INVALID_EXPRESSION": "The function expression is invalid or cannot be parsed.",
+    "INVALID_DERIVATIVE": "The derivative expression is invalid.",
+    "EPSILON_POSITIVE": "Tolerance (ε) must be a positive number.",
+    "MAX_ITERATIONS": "Maximum iterations must be a positive integer.",
+    "BISECTION_SIGN": "Condition f(a)·f(b) < 0 is not satisfied. No root in the interval or an even number of roots.",
+    "INVALID_INTERVAL": "Bounds a and b must be different numbers with a < b.",
+    "DIVISION_BY_ZERO": "Division by zero. Computation stopped.",
+    "DERIVATIVE_ZERO": "Derivative is zero or too small. Newton's method cannot continue.",
+    "SECANT_EQUAL_VALUES": "f(x₀) and f(x₁) are equal. Secant method cannot continue.",
+    "MATRIX_DIMENSION": "Matrix dimensions do not match.",
+    "VECTOR_DIMENSION": "Vector length does not match matrix dimensions.",
+    "ZERO_DIAGONAL": "Zero on the diagonal of the linear system. Jacobi/Gauss–Seidel cannot be applied.",
+    "LU_ZERO_PIVOT": "Zero pivot encountered in LU algorithm. Row interchange (pivoting) is required.",
+    "NOT_SYMMETRIC": "Matrix is not symmetric. Rotation method applies only to symmetric matrices.",
+    "PARSE_MATRIX": "Matrix data is invalid. Enter numbers separated by spaces or commas.",
+    "PARSE_VECTOR": "Vector data is invalid.",
+    "TAU_POSITIVE": "Parameter τ must be a positive number.",
+    "CONVERGENCE_FAILED": "Iterations did not converge to the specified tolerance.",
+    "INVALID_Q": "Parameter q must be in the interval 0–1."
+  }
+}
